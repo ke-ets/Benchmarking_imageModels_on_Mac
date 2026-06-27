@@ -10,15 +10,17 @@ from pathlib import Path
 import torch
 import yaml
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+#sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.append(str(Path(__file__).resolve().parent.parent))
 
-from models.vgg16 import VGG16
+
+from MODELS_1 import VGG16
 from utils.resource_monitor import ResourceMonitor
 from utils.data_utils import get_data_loaders
 from utils.trainer import build_optimizer, train_one_epoch, validate
 
 MODEL_NAME = "VGG16"
-CONFIG_PATH = Path(__file__).resolve().parent / "configs" / "vgg16.yaml"
+CONFIG_PATH = Path(__file__).resolve().parent.parent / "configs" / "vgg16.yaml"
 
 
 def _select_device():
@@ -31,10 +33,10 @@ def _select_device():
 
 def parse_args():
     p = argparse.ArgumentParser(description=f"Train {MODEL_NAME} (optimized)")
-    p.add_argument("--data-path", type=str, default=None,
+    p.add_argument("--data-path", type=str, default="/Users/keekee/iisc/hackathon/phase_1/data/DATASET_2",
                    help="Path to custom dataset (images/ + labels/). Falls back to CIFAR-10.")
-    p.add_argument("--epochs", type=int, default=10)
-    p.add_argument("--batch-size", type=int, default=64)
+    p.add_argument("--epochs", type=int, default=2)
+    p.add_argument("--batch-size", type=int, default=32)
     p.add_argument("--accum-steps", type=int, default=1,
                    help="Gradient accumulation steps (effective batch = batch-size * accum-steps)")
     p.add_argument("--num-workers", type=int, default=4)
